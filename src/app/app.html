@@ -1,0 +1,67 @@
+<div class="layout">
+  <div class="sidebar">
+    <div class="logo">MiPanel</div>
+    @for (item of menu; track item) {
+      <div class="menu-item" [class.activo]="item === seccion()" (click)="cambiarSeccion(item)">
+        {{ item }}
+      </div>
+    }
+  </div>
+
+  <div class="contenido">
+    <div class="topbar">
+      <input class="buscador" type="text" placeholder="Buscar..." />
+      <div class="icono-campana" (click)="cerrarAviso()">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v4l-2 3h16l-2-3V8a6 6 0 0 0-6-6zm-2 18a2 2 0 0 0 4 0z" fill="#999"/></svg>
+      </div>
+      <img class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='20' cy='20' r='20' fill='%23888'/></svg>" />
+    </div>
+
+    @if (mostrarAviso()) {
+      <div class="aviso">Tienes 3 pagos pendientes de revisión</div>
+    }
+
+    <span class="titulo-grande">Resumen de {{ seccion() }}</span>
+    <h4>Indicadores del mes</h4>
+
+    <div class="kpis">
+      @for (k of kpis; track k.titulo) {
+        <div class="kpi">
+          <div class="kpi-titulo">{{ k.titulo }}</div>
+          <div class="kpi-valor">{{ k.valor }}</div>
+          <div class="kpi-cambio" [class.verde]="k.positivo" [class.rojo]="!k.positivo">{{ k.cambio }}</div>
+        </div>
+      }
+    </div>
+
+    <h2>Últimas ventas</h2>
+    <table class="tabla">
+      <tr>
+        <td>Cliente</td>
+        <td>Producto</td>
+        <td>Monto</td>
+        <td>Estado</td>
+      </tr>
+      @for (v of ventas; track v.cliente) {
+        <tr>
+          <td>{{ v.cliente }}</td>
+          <td>{{ v.producto }}</td>
+          <td>${{ v.monto }}</td>
+          <td><span class="estado" [class.ok]="v.estado === 'Pagado'" [class.pend]="v.estado === 'Pendiente'" [class.error]="v.estado === 'Rechazado'"></span></td>
+        </tr>
+      }
+    </table>
+
+    <h2>Nuevo pedido</h2>
+    <div class="form">
+      <input type="text" placeholder="Nombre" tabindex="3" />
+      <input type="text" placeholder="Correo" tabindex="2" />
+      <select>
+        <option>Plan Básico</option>
+        <option>Plan Pro</option>
+        <option>Plan Empresa</option>
+      </select>
+      <div class="boton" (click)="cerrarAviso()">Guardar</div>
+    </div>
+  </div>
+</div>
